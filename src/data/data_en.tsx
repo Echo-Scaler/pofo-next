@@ -70,8 +70,8 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I'm a <strong className="text-stone-100">Japan-based Full-stack Web Developer</strong>, currently working at{' '}
-        <strong className="text-stone-100">Outward, Inc.</strong>, helping build scalable and maintainable web
+        I'm a <strong className="text-stone-100">Japan-Based Full-stack Web Developer</strong>, currently working at{' '}
+        <strong className="text-stone-100">SystemFriend</strong>, helping build scalable and maintainable web
         applications using modern web technologies.
       </p>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
@@ -100,14 +100,33 @@ export const heroData: Hero = {
  */
 export const aboutData: About = {
   profileImageSrc: profilepic,
-  description: `I build scalable and maintainable web applications using PHP (Laravel), Java, MySQL, React, and Next.js. Passionate about clean code, continuous learning, and solving real-world business challenges through technology.`,
+  description: (
+    <>
+      <p className="prose-sm text-gray-300 sm:prose-base leading-relaxed">
+        I am a <strong className="text-stone-100">Backend Engineer</strong> specializing in{' '}
+        <strong className="text-stone-100">PHP</strong> and backend web application development, with professional
+        experience in <strong className="text-stone-100">Laravel</strong>,{' '}
+        <strong className="text-stone-100">Symfony</strong>, and <strong className="text-stone-100">EC-CUBE</strong>.
+        Currently, I work on e-commerce platforms, focusing on system customization, feature development, maintenance,
+        database management, API integration, and CMS development.
+      </p>
+      <p className="prose-sm text-gray-300 sm:prose-base leading-relaxed">
+        I also work with <strong className="text-stone-100">Java</strong>,{' '}
+        <strong className="text-stone-100">MySQL</strong>, <strong className="text-stone-100">React</strong>, and{' '}
+        <strong className="text-stone-100">Next.js</strong>, allowing me to contribute across both backend and
+        full-stack development. I am continuously expanding my knowledge of{' '}
+        <strong className="text-stone-100">AWS</strong> and cloud technologies to strengthen my skills in building
+        scalable, secure, and reliable applications.
+      </p>
+    </>
+  ),
   aboutItems: [
     {label: 'Location', text: 'Japan, Chiba', Icon: MapIcon},
     {label: 'Age', text: '31', Icon: CalendarIcon},
     {label: 'Nationality', text: 'Myanmar', Icon: FlagIcon},
     {label: 'Interests', text: 'Football, UFC, Reading', Icon: SparklesIcon},
     {label: 'Study', text: 'University of Yangon', Icon: AcademicCapIcon},
-    {label: 'Employment', text: 'Outward, Inc.', Icon: BuildingOffice2Icon},
+    {label: 'Employment', text: 'SystemFriend', Icon: BuildingOffice2Icon},
   ],
 };
 
@@ -294,15 +313,22 @@ export const education: TimelineItem[] = [
 
 export const experience: TimelineItem[] = [
   {
-    date: 'April 2024 - Present',
-    location: 'Outward, Inc.',
-    title: 'Junior Web Engineer',
+    date: 'April 2024 - March 2026',
+    location: 'Outward',
+    title: 'Backend Engineer',
     content: (
-      <p>
-        Primarily working with PHP (Laravel) to build and maintain scalable web applications. Collaborating with senior
-        developers and international team members to develop new features, resolve issues, and continuously improve
-        application quality and performance.
-      </p>
+      <div className="flex flex-col gap-y-2">
+        <p>
+          Developing and maintaining scalable web applications using PHP (Laravel), with experience in API development,
+          CMS implementation, and system maintenance. Collaborating with senior developers and international teams to
+          deliver new features, resolve technical issues, and improve application quality and performance.
+        </p>
+        <p>
+          Also working as a Bridge Engineer, facilitating communication and coordination between development teams
+          across Indonesia, India, and Vietnam. Supporting requirement clarification, technical communication, issue
+          resolution, and smooth collaboration to ensure successful project delivery.
+        </p>
+      </div>
     ),
   },
 ];

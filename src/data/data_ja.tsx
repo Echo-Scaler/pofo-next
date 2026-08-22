@@ -71,7 +71,7 @@ export const heroData: Hero = {
     <>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
         日本を拠点に活動する<strong className="text-stone-100">フルスタック Web エンジニア</strong>です。現在、
-        <strong className="text-stone-100">株式会社アウトワード (Outward, Inc.)</strong> にて、モダンな Web
+        <strong className="text-stone-100">株式会社システムフレンド (SystemFriend)</strong> にて、モダンな Web
         技術を活用し、スケーラブルで保守性の高い Web アプリケーションの開発を行っています。
       </p>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
@@ -101,14 +101,32 @@ export const heroData: Hero = {
  */
 export const aboutData: About = {
   profileImageSrc: profilepic,
-  description: `PHP (Laravel)、Java、MySQL、React、Next.js を用いた、スケーラブルで保守性の高い Web アプリケーションの構築を専門としています。クリーンで高品質なコードの記述、継続的な技術習得、そしてテクノロジーを通じてビジネス上の課題を解決することに情熱を注いでいます。`,
+  description: (
+    <>
+      <p className="prose-sm text-gray-300 sm:prose-base leading-relaxed">
+        <strong className="text-stone-100">PHP</strong> を中心としたバックエンド Web アプリケーション開発を専門とする
+        <strong className="text-stone-100">バックエンドエンジニア</strong>です。
+        <strong className="text-stone-100">Laravel</strong>、<strong className="text-stone-100">Symfony</strong>、
+        <strong className="text-stone-100">EC-CUBE</strong> の実務経験があり、現在は EC
+        プラットフォームにおけるシステムカスタマイズ、機能開発、保守運用、データベース設計・管理、API 連携、CMS
+        開発などを担当しています。
+      </p>
+      <p className="prose-sm text-gray-300 sm:prose-base leading-relaxed">
+        また、<strong className="text-stone-100">Java</strong>、<strong className="text-stone-100">MySQL</strong>、
+        <strong className="text-stone-100">React</strong>、<strong className="text-stone-100">Next.js</strong>{' '}
+        にも対応可能で、バックエンドからフルスタック開発まで幅広く貢献できます。現在はスケーラブルでセキュア、かつ信頼性の高いアプリケーション構築に向けて、
+        <strong className="text-stone-100">AWS</strong>{' '}
+        をはじめとするクラウド技術の知見を深め、継続的なスキル向上に取り組んでいます。
+      </p>
+    </>
+  ),
   aboutItems: [
     {label: '所在地', text: '千葉県', Icon: MapIcon},
     {label: '年齢', text: '31歳', Icon: CalendarIcon},
     {label: '国籍', text: 'ミャンマー', Icon: FlagIcon},
     {label: '趣味', text: 'サッカー、UFC観戦、読書', Icon: SparklesIcon},
     {label: '学歴', text: 'ヤンゴン大学', Icon: AcademicCapIcon},
-    {label: '所属', text: '株式会社アウトワード', Icon: BuildingOffice2Icon},
+    {label: '所属', text: '株式会社システムフレンド', Icon: BuildingOffice2Icon},
   ],
 };
 
@@ -292,14 +310,19 @@ export const education: TimelineItem[] = [
 
 export const experience: TimelineItem[] = [
   {
-    date: '2024年4月 - 現在',
+    date: '2024年4月 - 2026年3月',
     location: '株式会社アウトワード',
-    title: 'ジュニア Web エンジニア',
+    title: 'バックエンドエンジニア',
     content: (
-      <p>
-        主に PHP (Laravel) を使用して、スケーラブルな Web
-        アプリケーションの構築と保守を担当。シニアエンジニアや国際的なチームメンバーと協業し、新機能の開発、課題解決、およびアプリケーションの品質・パフォーマンスの継続的な改善に取り組んでいます。
-      </p>
+      <div className="flex flex-col gap-y-2">
+        <p>
+          主に PHP (Laravel) を使用したスケーラブルな Web アプリケーションの開発・保守を担当。API 開発、CMS
+          導入、システム保守に携わり、シニアエンジニアや国際色豊かなチームメンバーと連携しながら、新機能の実装、技術的課題の解決、および品質・パフォーマンスの向上に貢献しました。
+        </p>
+        <p>
+          また、ブリッジエンジニアとしても従事し、インドネシア、インド、ベトナムの開発チーム間のコミュニケーションや業務調整を推進。要件定義の明確化、技術的な連携、課題解決をサポートし、円滑なプロジェクト進行と納品を実現しました。
+        </p>
+      </div>
     ),
   },
 ];
