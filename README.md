@@ -1,110 +1,37 @@
-# Personal Portfolio & Resume Website (pofo-next)
+# Kyaw Wai Yan (`チョ ウエイ ヤン`) — 2026 Bilingual Portfolio & Web CV (`kwaiyan.it.com`)
 
-A modern, responsive, and bilingual personal portfolio and resume website built with **Next.js 14**, **React 18**, **TypeScript**, and **Tailwind CSS**. Designed for performance, clean aesthetics, and seamless localization (English & Japanese).
+Modern, high-craft **Japanese (`日本語`) & English (`EN`)** engineering portfolio and printable A4 Web CV (`職務経歴書` & English ATS Resume) built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**.
 
----
+## Highlights
 
-## ✨ Features
+- **2026 Editorial UI/UX**: Calm, scannable layout with **Editorial Light** & **Obsidian Dark** themes, Floating Liquid Glass sticky navigation, 4-pillar Asymmetric Bento expertise grid, and WCAG 2.2 AA accessibility (`>= 4.5:1` contrast, keyboard focus rings, `prefers-reduced-motion`, zero overflow at `320px`).
+- **Instant Bilingual (`日本語` / `EN`) Switching**: Compile-time & Vitest-verified schema parity across `src/data/portfolio.ja.ts` and `src/data/portfolio.en.ts`, supporting `?lang=ja` / `?lang=en` deep links.
+- **Updated Career History & Printable `/cv` Studio**:
+  - Features current role at **SystemFriend Inc. (`株式会社システムフレンド`, Aug 2026 – Present)** across **EC-CUBE (Symfony)**, **Drupal**, and **AWS / Linux / Docker**, followed by **Outward Inc. (`株式会社アウトワード`, Apr 2024 – Mar 2026)**.
+  - Dedicated `/cv` route formatted for A4 `@media print` export in both Japanese (`職務経歴書`) and English (`CURRICULUM VITAE`), plus downloadable `/assets/Shokumukeirekisho_KyawWaiYan_202612.pdf`.
+- **Curated Vercel & Commercial Projects**: Showcases verified live deployments (`YU-Drupal`, `TAKUMI HOME`, `ResPOS`, `E-Commerce REST API Sandbox`, `LearnStack EC-CUBE Hub`) and full-stack commercial case studies.
 
-- 🌐 **Multi-Language Support:** Instant switching between English and Japanese via dedicated localization files and Context API.
-- 📱 **Fully Responsive:** Optimized for desktops, tablets, and mobile devices with smooth animations and touch-friendly navigation.
-- ⚡ **Next.js Powered:** Leverages Next.js for server-side rendering, static generation, and optimized asset loading.
-- 🎨 **Tailwind CSS Styling:** Modern typography, dynamic layouts, and utility-first styling for effortless customization.
-- 📄 **Resume Integration:** Integrated PDF resume download link with localized filenames.
+## Local Development
 
----
-
-## 🚀 Getting Started Locally
-
-### 1. Prerequisites
-Ensure you have installed stable versions of:
-- [Node.js](https://nodejs.org/en/) (v18 or v20 LTS recommended)
-- [Yarn](https://yarnpkg.com/) package manager
-
-### 2. Install Dependencies
-Open a terminal in the project directory and run:
 ```bash
-yarn install
+npm install
+npm run dev
 ```
 
-### 3. Run Development Server
-Start the local development server:
+Open `http://localhost:3000` (main portfolio) or `http://localhost:3000/cv` (printable bilingual CV).
+
+## Quality Gates
+
 ```bash
-yarn dev
+npm test          # Vitest bilingual parity, URL, & asset integrity suite
+npm run typecheck # Strict TypeScript check
+npm run lint      # ESLint check
+npm run build     # Production Next.js SSG build
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
----
+## Content Maintenance
 
-## 🛠️ Customizing Your Content
-
-All website content and text translations are centralized in `src/data/`:
-- **English Content:** Edit `src/data/data_en.tsx`
-- **Japanese Content:** Edit `src/data/data_ja.tsx`
-- **Shared Configuration & Types:** See `src/data/data.tsx` and `src/data/dataDef.ts`
-
-### Images & Assets
-- **Images:** Store portfolio screenshots, profile photos, and blog images in `src/images/` and import them directly in your data files.
-- **Resume PDF:** Place your downloadable resume PDF at `public/assets/resume.pdf`.
-
----
-
-## 🌍 Deploying to DigitalOcean
-
-This application is ready for production deployment on DigitalOcean. Choose the method that best fits your workflow:
-
-### Method 1: DigitalOcean App Platform (Recommended & Easiest)
-DigitalOcean App Platform is a fully managed platform as a service (PaaS) that automatically builds and hosts your Next.js application from GitHub.
-
-1. **Prepare for Production Image Optimization (Recommended):**
-   When deploying Next.js containers on Linux, installing `sharp` prevents CPU overload during image rendering:
-   ```bash
-   yarn add sharp
-   ```
-2. **Push to GitHub:**
-   Commit your changes and push the repository to your GitHub account.
-3. **Create an App in DigitalOcean:**
-   - Go to your DigitalOcean dashboard and select **App Platform** -> **Create App**.
-   - Connect your GitHub repository and select the branch you wish to deploy.
-4. **Configure Build Settings:**
-   Verify or apply the following build parameters:
-   - **Environment:** `Node.js`
-   - **Build Command:** `yarn build`
-   - **Run Command:** `yarn start`
-   - **HTTP Port:** `3000`
-5. **Set Environment Variables:**
-   Add the following environment variable under App Settings:
-   - `NODE_ENV` = `production`
-6. Click **Deploy App**. Once the build completes, DigitalOcean will provide your live URL!
-
----
-
-### Method 2: DigitalOcean Droplet (Ubuntu VPS / Linux Server)
-If you are deploying on an Ubuntu Droplet (virtual machine):
-
-1. **Install Node.js & Yarn:** Install Node.js (v18/20 LTS) and Yarn on your droplet.
-2. **Clone & Build:**
-   ```bash
-   git clone <your-repo-url>
-   cd react-pofo
-   yarn install
-   yarn build
-   ```
-3. **Run in the Background with PM2:**
-   Install PM2 globally to keep the Next.js process running continuously:
-   ```bash
-   npm install -g pm2
-   pm2 start yarn --name "react-pofo" -- start
-   pm2 save
-   pm2 startup
-   ```
-4. **Set Up Nginx Reverse Proxy:**
-   Configure Nginx to forward HTTP/HTTPS traffic from ports `80` and `443` to your application running locally on port `3000`.
-5. **SSL Certificate:**
-   Use Let's Encrypt (`certbot --nginx`) to enable free, automated HTTPS certificates.
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License.
+- **Japanese Content & 職務経歴書**: `src/data/portfolio.ja.ts`
+- **English Content & ATS Resume**: `src/data/portfolio.en.ts`
+- **Standalone Markdown CVs**: `docs/cv/Shokumukeirekisho_Upgraded_JA.md` & `docs/cv/Resume_KyawWaiYan_EN.md`
+- **Architecture & Cutover Runbook**: `docs/ARCHITECTURE.md`
